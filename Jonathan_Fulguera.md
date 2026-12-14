@@ -1,45 +1,107 @@
-INICIO
-DEFINIR
-    	DEFINIR pin, pinCorrecto Como Numero
-    	DEFINIR saldo, monto Como Numero
+INICIO 
 
-    	pinCorrecto = 7777
-    	saldo = 100000
+    DEFINIR servicioSeleccionado, productos, diaTurno, horaTurno Como Texto
+    DEFINIR datosPersonales Como Texto
+    DEFINIR stockDisponible, turnoDisponible Como Booleano
+    DEFINIR numeroTurno Como Numero
 
-    	MOSTRAR "Bienvenido al cajero automatico"
-    	MOSTRAR "Ingrese su PIN:"
-   	 LEER pin
+    stockDisponible <- Falso
+    turnoDisponible <- Falso
+    numeroTurno <- 0
 
-    	SI pin = pinCorrecto ENTONCES
 
-        		MOSTRAR "PIN correcto"
-       		MOSTRAR "Ingrese el monto que desea retirar:"
-      		LEER monto
+    MOSTRAR  "       BIENVENIDO A AUTOSERVICIOJUAN"
 
-        		SI monto > 0 ENTONCES
+    MOSTRAR  "Seleccione el servicio que desea:"
+    MOSTRAR  "1. Compra online"
+    MOSTRAR  "2. Ofertas mensuales"
+    MOSTRAR  "3. Otros servicios"
 
-            	SI monto <= saldo ENTONCES
+    LEER  servicioSeleccionado
 
-                	saldo = saldo - monto
 
-               	MOSTRAR "Retiro realizado correctamente"
-                	MOSTRAR "Su saldo restante es: ", saldo
 
-            	SINO
+    Si (servicioSeleccionado = "1") O (servicioSeleccionado = "2") O (servicioSeleccionado = "3") Entonces
 
-                		MOSTRAR "Saldo insuficiente"
 
-            	FIN SI
+        MOSTRAR  "Seleccione los productos que desea comprar:"
+        LEER productos
 
-        		SINO
+        MOSTRAR  "Consultando stock y precios..."
 
-            		MOSTRAR "El monto ingresado no es valido"
+        Leer stockDisponible
 
-        		FIN SI
+        Mientras stockDisponible = Falso Hacer
 
-    		SINO
+            MOSTRAR  "No hay disponibilidad de los productos."
+            MOSTRAR  "Puede existir falta de stock o cambio de precio."
+            MOSTRAR  "Por favor, vuelva a seleccionar los productos."
 
-        			MOSTRAR "PIN incorrecto. Operacion cancelada"
+            LEER productos
 
-    		FIN SI
-FIN ALGORITMO
+            MOSTRAR  "Consultando nuevamente stock y precios..."
+            LEER stockDisponible
+
+        FIN MIENTRAS
+
+        MOSTRAR  "¡Los productos se encuentran disponibles!"
+
+
+        MOSTRAR  "Seleccione el día para retirar o recibir su pedido:"
+        LEER diaTurno
+
+        MOSTRAR  "Seleccione el horario deseado:"
+        LEER horaTurno
+
+        MOSTRAR  "Consultando disponibilidad del turno..."
+        LEER turnoDisponible
+
+        MIENTRAS turnoDisponible = Falso Hacer
+
+            MOSTRAR  "No hay disponibilidad para ese horario."
+            MOSTRAR  "Por favor, seleccione otro día y horario."
+
+            MOSTRAR  "Ingrese un nuevo día:"
+            LEER diaTurno
+
+            MOSTRAR  "Ingrese un nuevo horario:"
+            LEER horaTurno
+
+            MOSTRAR  "Consultando disponibilidad del turno..."
+            LEER turnoDisponible
+
+        FIN MIENTRAS
+
+        MOSTRAR  "¡Turno disponible!"
+        MOSTRAR  "Complete sus datos personales:"
+        LEER datosPersonales
+
+
+        MOSTRAR  "Confirme su reserva."
+        MOSTRAR  "Cliente: ", datosPersonales
+        MOSTRAR  "Servicio seleccionado: ", servicioSeleccionado
+        MOSTRAR  "Productos: ", productos
+        MOSTRAR  "Día del turno: ", diaTurno
+        MOSTRAR  "Horario: ", horaTurno
+
+        numeroTurno <- numeroTurno + 1
+
+        MOSTRAR  "¡Reserva confirmada con éxito!"
+        MOSTRAR  "Número de turno: ", numeroTurno
+
+        MOSTRAR  "Enviando confirmación al cliente..."
+        MOSTRAR  "El almacén recibe el pedido."
+        MOSTRAR  "Preparando la compra..."
+
+        MOSTRAR  "El cliente puede retirar o recibir su pedido."
+        MOSTRAR  "¡Gracias por elegir AutoServicioJuan!"
+
+    SINO
+
+        MOSTRAR  "El servicio seleccionado no es válido."
+
+    FIN SI
+
+    	MOSTRAR  "FIN DEL ALGORITMO"
+
+FIN
