@@ -1,4 +1,5 @@
 INICIO
+DEFINIR
     	DEFINIR pin, pinCorrecto Como Numero
     	DEFINIR saldo, monto Como Numero
 
